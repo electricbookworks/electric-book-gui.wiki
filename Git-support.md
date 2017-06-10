@@ -1,12 +1,12 @@
 If a user's git gets mixed up, you may need to resolve it manually. To do that, log into the EBM server, then at the command line:
 
-1. `su - electricbook` to switch to the `electricbook` user. Do *not* use the `root` user.
+1. `sudo su - electricbook` to switch to the `electricbook` user. Do *not* use the `root` user.
 
 2. `cd /opt/electricbook/git_cache/repos` to see the users' repos.
 
 3. `cd github-user/repo-owner/repo` to enter the relevant repo.
 
-   E.g. `cd arthurattwell/fireandlion/cingela` would be Arthur Attwell's copy of the Fire and Lion organisation's `cingela` repo.
+   E.g. `cd arthurattwell/fireandlion/cingela` would be Arthur Attwell's copy of the Fire and Lion organisation's `cingela` repo, while `craigmj/craigmj/aikido-grading` would be craigmj's version of his own `aikido-grading` repo.
 
 4. You can then issue regular git commands, e.g. `git status` to see what's up.
 
