@@ -2,7 +2,7 @@ If a user's git gets mixed up, you may need to resolve it manually. To do that, 
 
 1. `sudo su - electricbook` to switch to the `electricbook` user. Do *not* use the `root` user.
 
-2. `cd /opt/electricbook/git_cache` to see the users' repos. (This location will be different if you've deliberately set a different storage location for `git_cache`.)
+2. `cd /opt/electricbook/git_cache` to see the users' repos. (This location will be different if you've deliberately set a different storage location for `git_cache` in your `electricbook-[n].yml` file.)
 
 3. `cd github-user/repo-owner/repo` to enter the relevant repo. Note `github-user`, `repo-owner` and `repo` are the user's details:
 
