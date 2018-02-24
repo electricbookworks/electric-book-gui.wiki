@@ -17,7 +17,7 @@ You'll understand what these steps entail more clearly if you read the example b
 
 This is a description of how you'd move repos on an EBM to Digital Ocean block storage.
 
-### Add a volume
+### 1. Add a volume
 
 [This guide](https://www.digitalocean.com/community/tutorials/how-to-use-block-storage-on-digitalocean) explains how to:
 
@@ -29,7 +29,15 @@ This is a description of how you'd move repos on an EBM to Digital Ocean block s
 
 Once your new volume is up and running, make a note of its location. For instance, by default your first storage volume in the London datacentre will be mounted at `/mnt/volume-lon1-01`.
 
-### Migrate existing repos
+### 2. Stop the `electricbook`
+
+If you might have users working on the projects while you do this, let them know the EBM will be down for maintenance and then stop the `electricbook` service:
+
+```
+systemctl stop electricbook
+```
+
+### 3. Migrate existing repos
 
 On your droplet, copy `git_cache` to your new volume. For instance, you might create an `electricbook` directory on it:
 
@@ -45,7 +53,7 @@ rsync -avz /opt/electricbook/git_cache /mnt/volume-lon1-01/electricbook
 
 Don't delete the contents of your old `/opt/electricbook/git_cache` until you're certain that the new storage location is working.
 
-### Update your EBM's storage location config
+### 4. Update your EBM's storage location config
 
 In `/opt/electricbook` you will have created an `electricbook-n.yml` config file (where `n` is a number like `0` or `1`). Let's say yours is `electricbook-0.yml`.
 
@@ -63,7 +71,7 @@ git_cache: "/mnt/volume-lon1-01/electricbook/git_cache"
 
 Note: Don't make config changes to `electricbook.yml`. This config file is checked into the template repo, and is the example config file. Your EBM's config goes in `electricbook-0.yml`, which overrides any settings in `electricbook.yml`, and is ignored by git, so that settings, keys, etc. don't get accidentally checked into version control. (The values in `electricbook.yml` are actually set from the ansible script on setup.)
 
-### Check or fix permissions
+### 5. Check or fix permissions
 
 The `git_cache` directory needs to be owned by the `electricbook` user. If you didn't create it this way, fix it from the command line:
 
@@ -76,3 +84,17 @@ where [cache-directory] is the directory you've configured as the cache. E.g.
 ```
 sudo chown -R electricbook:electricbook /mnt/volume-lon1-01/electricbook/git_cache
 ```
+
+### 6. Start the `electricbook` service
+
+Restart the `electricbook` service:
+
+```
+systemctl start electricbook
+```
+
+### 7. Test that storage is working
+
+One way to test is to use the EBM to create a new file in a project, and then check from the server terminal whether that file exists in the new storage location.
+
+Only once you're confident that it's working should you delete the contents of your old `git_cache` directory (`/opt/electricbook/git_cache` by default).
