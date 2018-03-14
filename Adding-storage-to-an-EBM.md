@@ -97,4 +97,10 @@ systemctl start electricbook
 
 One way to test is to use the EBM to create a new file in a project, and then check from the server terminal whether that file exists in the new storage location.
 
-Only once you're confident that it's working should you delete the contents of your old `git_cache` directory (`/opt/electricbook/git_cache` by default).
+### 8. Delete the old `git_cache`
+
+Only once you're sure that the block storage is working should you delete the contents of your old `git_cache` directory (`/opt/electricbook/git_cache` by default):
+
+```
+rm -rf /opt/electricbook/git_cache/*
+```
